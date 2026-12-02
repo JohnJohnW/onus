@@ -28,7 +28,7 @@ jobs:
         run: npx tsc --noEmit
 
       - name: Lint
-        run: npx next lint
+        run: npx eslint .
 
   engine-checks:
     name: Python checks

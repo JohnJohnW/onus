@@ -7,8 +7,20 @@ from sqlalchemy import create_engine, event, text
 from sqlalchemy.orm import Session, declarative_base, sessionmaker
 from sqlalchemy.pool import NullPool
 
-DATABASE_URL = os.environ.get(
-    "DATABASE_URL", "postgresql://onus:onus_local@localhost:5432/onus"
+def with_driver(url: str) -> str:
+    """Name psycopg2 in a bare postgresql:// URL.
+
+    SQLAlchemy 2.1 made psycopg 3 the default driver for postgresql://, but psycopg2 is
+    the one installed here, and psycopg 3 prepares statements on the server, which
+    Supabase's transaction pooler does not support. Naming the driver keeps every
+    existing DATABASE_URL working on any SQLAlchemy 2.x."""
+    if url.startswith("postgresql://"):
+        return "postgresql+psycopg2://" + url[len("postgresql://"):]
+    return url
+
+
+DATABASE_URL = with_driver(
+    os.environ.get("DATABASE_URL", "postgresql://onus:onus_local@localhost:5432/onus")
 )
 
 # On Vercel's serverless runtime the function is short-lived and sits behind Supabase's
