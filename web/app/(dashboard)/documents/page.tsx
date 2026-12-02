@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Card, CardContent } from "@/components/ui/card";
 import { DownloadDocButtons } from "@/components/ui/download-doc";
 import { auth } from "@/lib/auth";
@@ -101,9 +102,9 @@ export default async function DocumentsPage() {
             checks, source of funds, or a risk summary), open a client and use{" "}
             <span className="text-neutral-200">Analyze with Onus</span> in their{" "}
             <span className="text-neutral-200">Documents and evidence</span> section.{" "}
-            <a href="/clients" className="text-neutral-300 underline hover:text-neutral-100">
+            <Link href="/clients" className="text-neutral-300 underline hover:text-neutral-100">
               Go to clients
-            </a>
+            </Link>
           </CardContent>
         </Card>
       </section>

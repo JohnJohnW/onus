@@ -22,7 +22,10 @@ if config.config_file_name is not None:
     fileConfig(config.config_file_name)
 
 import models  # noqa: E402,F401  (register models on Base.metadata)
-from database import Base  # noqa: E402
+from database import Base, with_driver  # noqa: E402
+
+# whichever URL won, from the environment or alembic.ini, uses psycopg2 (see with_driver)
+config.set_main_option("sqlalchemy.url", with_driver(config.get_main_option("sqlalchemy.url")))
 
 target_metadata = Base.metadata
 
