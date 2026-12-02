@@ -20,7 +20,8 @@ async function getJson<T>(path: string, token: string, fallback: T): Promise<T> 
   }
 }
 
-export default async function ClientDetailPage({ params }: { params: { id: string } }) {
+export default async function ClientDetailPage(props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const session = await auth();
   const token = session?.access_token;
   if (!token) return null;
